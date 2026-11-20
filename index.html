@@ -7657,11 +7657,11 @@ const EMBED_LESSONS = [
     { type: "h3", text: "What's Inside the Original ESP32 (Variants Differ)" },
     { type: "ul", items: [
       "**Dual-core Xtensa LX6 at 240 MHz (the S3 uses LX7)** — both cores accessible to your application. One typically runs WiFi/BLE stack, the other your code, but you can use both.",
-      "**WiFi (802.11 b/g/n) + Bluetooth (Classic + BLE)** — integrated antenna or external antenna variants.",
-      "**RAM (520 KB internal, plus optional PSRAM up to 8 MB)** — generous for a microcontroller. PSRAM makes camera and image processing applications viable.",
+      "**WiFi (802.11 b/g/n) + Bluetooth (Classic + Bluetooth Low Energy, BLE)** — integrated PCB or external U.FL antenna variants on pre-certified modules (using a pre-certified module avoids custom RF layout and full intentional-radiator FCC/CE testing, whereas a bare chip does not).",
+      "**RAM (520 KB internal, plus optional PSRAM (Pseudo-Static RAM) up to 8 MB)** — generous for a microcontroller. PSRAM makes camera and image processing applications viable.",
       "**Flash (4-16 MB typical)** — plenty for firmware plus filesystem (SPIFFS, LittleFS).",
-      "**Peripherals** — a lot. Multiple SPI, I2C, UART, I2S, CAN, SDIO, multiple ADC channels, capacitive touch, hall sensor, RMT for IR/LED control, ULP coprocessor for ultra-low-power sensing.",
-      "**Deep sleep** — wake-up sources include timer, GPIO, touch, ULP. Sub-10 µA in deep sleep makes battery operation viable for years."
+      "**Peripherals** — a lot. Multiple SPI, I2C, UART, I2S, CAN/TWAI (requires external transceiver), SDIO, multiple ADC channels, capacitive touch, hall sensor (original ESP32 only), RMT (Remote Control transceiver) for IR/LED control, ULP coprocessor for ultra-low-power sensing. (Watch-out: on the original ESP32, ADC2 shares hardware with Wi-Fi and cannot be used while Wi-Fi is active.)",
+      "**Deep sleep vs. active TX spikes** — wake-up sources include timer, GPIO, touch, and ULP. Bare modules can hit ~10 µA in deep sleep (multi-year battery life at very low duty cycles), but cheap $3–8 dev boards draw milliamps from their USB-UART bridge, LDO, and LEDs — and Wi-Fi transmit bursts spike to ~200–350 mA, requiring careful decoupling and battery sizing."
     ]},
 
     { type: "h3", text: "ESP32 Variants" },
@@ -7672,27 +7672,28 @@ const EMBED_LESSONS = [
       "**ESP32-C3** — single-core RISC-V, WiFi+BLE. Cheap, simple, RISC-V architecture.",
       "**ESP32-C6** — RISC-V with WiFi 6, BLE 5, Zigbee/Thread (802.15.4). Single-core.",
       "**ESP32-C5** — RISC-V with dual-band (2.4 + 5 GHz) WiFi 6, BLE 5, Zigbee/Thread.",
-      "**ESP32-P4** — high-performance dual-core RISC-V with no built-in radio, aimed at HMI, camera, and multimedia work; usually paired with a separate wireless chip."
+      "**ESP32-P4** — high-performance dual-core RISC-V with no built-in radio, aimed at Human-Machine Interface (HMI), camera, and multimedia work; usually paired with a separate wireless chip."
     ]},
 
     { type: "h3", text: "ESP-IDF vs Arduino-on-ESP32" },
-    { type: "p", text: "Two ways to develop:" },
+    { type: "p", text: "Two primary C/C++ ways to develop:" },
     { type: "ul", items: [
-      "**Arduino-on-ESP32** — use the Arduino IDE/framework. Easy onboarding, vast library compatibility, but you don't fully utilize the dual core, FreeRTOS, or advanced features.",
+      "**Arduino-on-ESP32** — use the Arduino IDE/framework. Easy onboarding, vast library compatibility, and it runs on top of FreeRTOS (so dual-core tasks still work), but its precompiled defaults and wrapper APIs limit fine-grained sdkconfig tuning, memory control, and advanced ESP-IDF features.",
       "**ESP-IDF (Espressif IoT Development Framework)** — the official C/C++ SDK. Full access to FreeRTOS, dual-core scheduling, all peripherals, and Espressif's official libraries. Steeper learning curve, much more capable for production work."
     ]},
-    { type: "p", text: "For prototypes, start with Arduino-on-ESP32. For products, plan to move to ESP-IDF. The transition is non-trivial — different APIs, build system, debugging workflow — but it unlocks capabilities Arduino layer hides." },
+    { type: "p", text: "For prototypes, start with Arduino-on-ESP32. For products, plan to move to ESP-IDF. The transition is non-trivial — different APIs, build system, debugging workflow — but it unlocks capabilities the Arduino layer hides." },
 
     { type: "h3", text: "Why ESP32 Dominates IoT" },
-    { type: "p", text: "The combination is unbeatable: integrated wireless, decent compute, generous memory, low cost, low power, mature ecosystem, OTA firmware update support. For sensor nodes, smart home devices, connected appliances, ESP32 is rarely the wrong answer." },
+    { type: "p", text: "The combination is unbeatable: integrated wireless, decent compute, generous memory, low cost, low deep-sleep power (on bare modules), mature ecosystem, and Over-The-Air (OTA) firmware updates. For mains-powered or rechargeable smart-home and Wi-Fi sensor nodes, ESP32 is rarely the wrong answer — though if you don't need wireless, or need multi-year coin-cell BLE or sub-GHz range, its RF overhead and active current lose to simpler MCUs or dedicated BLE/LoRa parts." },
 
     { type: "h3", text: "Where ESP32 Falls Short" },
     { type: "ul", items: [
-      "**Hard real-time** — WiFi stack can introduce latency spikes. Critical control loops should run on a dedicated core or a separate MCU.",
-      "**Industrial certifications** — consumer ESP32 boards lack the certifications industrial-grade products need. Industrial ESP32 boards exist (covered in Phase 4).",
+      "**Hard real-time** — WiFi stack can introduce latency spikes. Even on a dedicated core, SPI flash writes (NVS, filesystem, OTA) pause flash cache across both cores unless routines are pinned in IRAM — put truly hard real-time control loops on a separate MCU.",
+      "**Industrial certifications** — FCC/CE radio pre-certification on a module is not the same as industrial safety, EMC immunity, or automotive (AEC-Q100) qualification — consumer ESP32 boards lack these. Industrial ESP32 boards exist (covered in Phase 4).",
       "**Heavy compute or vision** — ESP32-S3 has some AI acceleration, but a Pi or Jetson is far more capable for serious image processing or ML.",
-      "**Long-term industrial lifecycle** — Espressif is reliable but consumer-electronics-paced. PLCs offer 20-year guaranteed availability; ESP32 doesn't."
+      "**Long-term industrial lifecycle** — Espressif is reliable but consumer-electronics-paced. Programmable Logic Controllers (PLCs) offer 20-year guaranteed availability; ESP32 doesn't."
     ]},
+    {type: "callout", variant: "info", text: "Suppose your team is scoping a connected facility sensor. Picking a pre-certified ESP32-C3 or S3 module avoids months of RF layout and intentional-radiator FCC/CE lab testing compared to a discrete MCU + radio. But prototyping in Arduino-on-ESP32 on a $5 dev board hides two schedule risks: (1) migrating to ESP-IDF for production OTA, security, and power tuning requires non-trivial firmware rework, and (2) dev-board sleep current will not reflect bare-module battery life.", label: "Manager Framing: The Prototype-to-Production Trap"},
 
     { type: "callout", style: "key",
       text: "**Default for connected anything.** Whenever you need WiFi or BLE on an embedded device — for hobby, prototype, or non-critical product — ESP32 is the default starting point. Reach for ESP-IDF when you outgrow the Arduino layer; reach for industrial variants when you outgrow consumer hardware." },
