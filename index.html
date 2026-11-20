@@ -7658,10 +7658,10 @@ const EMBED_LESSONS = [
     { type: "ul", items: [
       "**Dual-core Xtensa LX6 at 240 MHz (the S3 uses LX7)** — both cores accessible to your application. One typically runs WiFi/BLE stack, the other your code, but you can use both.",
       "**WiFi (802.11 b/g/n) + Bluetooth (Classic + Bluetooth Low Energy, BLE)** — integrated PCB or external U.FL antenna variants on pre-certified modules (using a pre-certified module avoids custom RF layout and full intentional-radiator FCC/CE testing, whereas a bare chip does not).",
-      "**RAM (520 KB internal, plus optional PSRAM (Pseudo-Static RAM) up to 8 MB)** — generous for a microcontroller. PSRAM makes camera and image processing applications viable.",
+      "**RAM (520 KB internal, plus optional Pseudo-Static RAM, PSRAM, up to 8 MB)** — generous for a microcontroller. PSRAM makes camera and image processing applications viable.",
       "**Flash (4-16 MB typical)** — plenty for firmware plus filesystem (SPIFFS, LittleFS).",
-      "**Peripherals** — a lot. Multiple SPI, I2C, UART, I2S, CAN/TWAI (requires external transceiver), SDIO, multiple ADC channels, capacitive touch, hall sensor (original ESP32 only), RMT (Remote Control transceiver) for IR/LED control, ULP coprocessor for ultra-low-power sensing. (Watch-out: on the original ESP32, ADC2 shares hardware with Wi-Fi and cannot be used while Wi-Fi is active.)",
-      "**Deep sleep vs. active TX spikes** — wake-up sources include timer, GPIO, touch, and ULP. Bare modules can hit ~10 µA in deep sleep (multi-year battery life at very low duty cycles), but cheap $3–8 dev boards draw milliamps from their USB-UART bridge, LDO, and LEDs — and Wi-Fi transmit bursts spike to ~200–350 mA, requiring careful decoupling and battery sizing."
+      "**Peripherals** — a lot. Multiple SPI, I2C, UART, I2S, CAN / TWAI (Two-Wire Automotive Interface; requires external transceiver), SDIO, multiple ADC channels, capacitive touch, hall sensor (original ESP32 only), RMT (Remote Control transceiver) for IR/LED control, ULP coprocessor for ultra-low-power sensing. (Watch-out: on the original ESP32, ADC2 shares hardware with Wi-Fi and cannot be used while Wi-Fi is active.)",
+      "**Deep sleep vs. active TX spikes** — wake-up sources include timer, GPIO, touch, and ULP. Bare modules can hit ~10 µA in deep sleep (multi-year battery life at very low duty cycles), but cheap $3–8 dev boards draw milliamps from their USB-UART bridge, low-dropout (LDO) regulator, and LEDs — and Wi-Fi transmit bursts spike to ~200–350 mA, requiring careful decoupling and battery sizing."
     ]},
 
     { type: "h3", text: "ESP32 Variants" },
@@ -7688,7 +7688,7 @@ const EMBED_LESSONS = [
 
     { type: "h3", text: "Where ESP32 Falls Short" },
     { type: "ul", items: [
-      "**Hard real-time** — WiFi stack can introduce latency spikes. Even on a dedicated core, SPI flash writes (NVS, filesystem, OTA) pause flash cache across both cores unless routines are pinned in IRAM — put truly hard real-time control loops on a separate MCU.",
+      "**Hard real-time** — WiFi stack can introduce latency spikes. Even on a dedicated core, SPI flash writes (non-volatile storage [NVS], filesystem, OTA) pause flash cache across both cores unless routines are pinned in instruction RAM (IRAM) — put truly hard real-time control loops on a separate MCU.",
       "**Industrial certifications** — FCC/CE radio pre-certification on a module is not the same as industrial safety, EMC immunity, or automotive (AEC-Q100) qualification — consumer ESP32 boards lack these. Industrial ESP32 boards exist (covered in Phase 4).",
       "**Heavy compute or vision** — ESP32-S3 has some AI acceleration, but a Pi or Jetson is far more capable for serious image processing or ML.",
       "**Long-term industrial lifecycle** — Espressif is reliable but consumer-electronics-paced. Programmable Logic Controllers (PLCs) offer 20-year guaranteed availability; ESP32 doesn't."
