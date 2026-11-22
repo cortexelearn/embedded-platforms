@@ -7649,7 +7649,7 @@ const EMBED_LESSONS = [
   phase: "Phase 1", phaseColor: "#c84b11",
   title: "ESP32",
   subtitle: "Dual-core Xtensa, integrated WiFi/BLE, ESP-IDF vs Arduino, deep sleep — the default Wi-Fi sensor-node platform.",
-  time: "40 min", type: "Platform",
+  time: "55 min", type: "Platform",
   video: { id: "xPlN_Tk3VLQ", title: "Introduction to ESP32 — Getting Started (DroneBot Workshop)" },
   content: [
     { type: "p", text: "The ESP32 family is one of the most widely adopted wireless microcontroller families of the last decade. Dual-core processor, integrated WiFi and Bluetooth, generous RAM and flash, all for $3-8 a board. It dominates hobbyist and Wi-Fi IoT designs and has spread well beyond them. If you're building anything that needs wireless connectivity, the ESP32 is probably the right starting point." },
@@ -7707,7 +7707,7 @@ const EMBED_LESSONS = [
         "Required for IoT applications by industry standards — ESP32 is the mandated platform for connected embedded design"
       ],
       correct: 2,
-      explanation: "ESP32's wireless integration is the headline feature. Adding WiFi or Bluetooth to an MCU design typically requires careful RF design, FCC certification, and additional silicon. ESP32 modules come with these pre-certified, dramatically lowering the barrier to connected products. Performance is good but not exceptional; certification varies by module." },
+      explanation: "ESP32's wireless integration is the headline feature. Adding WiFi or Bluetooth to an MCU design typically requires careful RF design, radio approval (for example FCC certification in the U.S. or CE marking under the EU Radio Equipment Directive), and additional silicon. Pre-certified ESP32 modules handle most of that, dramatically lowering the barrier to connected products, though the finished product still needs its own emissions/EMC testing. Performance is good but not exceptional; certification varies by module." },
     {
       question: "When is ESP32 the right MCU choice?",
       options: [
@@ -7717,18 +7717,18 @@ const EMBED_LESSONS = [
         "Only for prototyping — ESP32 isn't appropriate for production deployment in any context"
       ],
       correct: 0,
-      explanation: "ESP32 wins when wireless connectivity matters and you don't need extreme MCU performance or hard real-time guarantees. Good for IoT sensors, connected products, BLE peripherals, low-volume connected products. Less appropriate when wireless isn't needed (ESP32's wireless overhead isn't free), when hard real-time matters (wireless stacks introduce timing variance), or when extreme reliability is required."
+      explanation: "ESP32 wins when wireless connectivity matters and you don't need extreme MCU performance or hard real-time guarantees. Good for IoT sensors, low-volume connected products, and BLE peripherals that don't run on a multi-year coin-cell budget (dedicated BLE parts usually win there). Less appropriate when wireless isn't needed (ESP32's wireless overhead isn't free), when hard real-time matters (wireless stacks introduce timing variance), or when extreme reliability is required."
     },
     {
       question: "What's an ESP32 design consideration that catches engineers used to standard MCUs?",
       options: [
-        "ESP32 has dual cores, wireless stack consuming significant resources, and power draw spikes during transmission — affects power budget and timing significantly",
+        "Wireless stack consuming significant resources, power draw spikes during transmission, and (on dual-core variants such as the original ESP32 and S3) core-to-core timing — these affect power budget and timing significantly",
         "ESP32 requires special programming languages not used in any other MCU platform",
         "ESP32 can only run code written specifically for its custom RTOS — no porting from other platforms is possible",
         "ESP32 has hardware-incompatible peripherals — standard SPI and I2C devices don't work with ESP32 designs"
       ],
       correct: 0,
-      explanation: "ESP32 isn't just an MCU with a radio bolted on. Wireless stacks consume CPU/RAM, transmit bursts produce significant current spikes (battery-powered designs need careful sizing), and dual-core architecture affects real-time behavior. Programming via Arduino IDE or ESP-IDF is straightforward; standard SPI/I2C peripherals work fine. The watch-outs are systems-level, not peripheral-level."
+      explanation: "ESP32 isn't just an MCU with a radio bolted on. Wireless stacks consume CPU/RAM, transmit bursts produce significant current spikes (battery-powered designs need careful sizing), and on dual-core variants the core split affects real-time behavior. Getting started with Arduino-on-ESP32 is straightforward, though production ESP-IDF work has a steeper learning curve. Standard SPI/I2C peripherals work fine (aside from pin-muxing and ADC2-vs-Wi-Fi quirks); the biggest surprises are systems-level (RF current spikes, RAM/CPU overhead, and dual-core timing)."
     }
   ]
 },
