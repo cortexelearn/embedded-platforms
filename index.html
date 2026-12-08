@@ -75,6 +75,66 @@
     }
     .lesson-table tr:last-child td { border-bottom: none; }
   </style>
+<style>
+:root{--ce-teal:#007260;--ce-dark:#102b2c;--ce-ink:#112c2c;--ce-muted:#465e59;--ce-mint:#c4f4de;--ce-line:#d8e4df;--ce-paper:#f5f8f4}
+body,#root{background:var(--ce-paper)!important;color:var(--ce-ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+.ce-main{background:var(--ce-paper)!important;color:var(--ce-ink)!important;scroll-padding-top:68px}
+.ce-course-nav{background:var(--ce-dark)!important}
+.ce-course-nav [aria-current=page]{border-left-color:#9aefd2!important;background:#22504a!important;color:white!important}
+.ce-course-nav [role=button]:not([aria-current]):not([aria-disabled=true]){color:#d9eeea!important}
+.ce-course-nav [role=progressbar]>div{background:#9aefd2!important}
+.ce-top{border-bottom:1px solid var(--ce-line);background:#fff;padding:9px clamp(14px,4vw,34px);display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.025em}
+.ce-mark{display:inline-block;width:30px;aspect-ratio:320/230;flex:none;background:var(--ce-teal);-webkit-mask:var(--ce-brand-mark) center/contain no-repeat;mask:var(--ce-brand-mark) center/contain no-repeat}
+.ce-lesson{padding:clamp(14px,4vw,50px)!important;margin:auto;min-width:0}
+.ce-hero{padding:clamp(18px,4vw,38px);background:radial-gradient(ellipse at 95% 0%,#25564d,var(--ce-dark) 65%);color:#f5fbf7;border-radius:14px;margin-bottom:18px}
+.ce-hero h1{font-size:clamp(26px,4.4vw,46px)!important;color:#f5fbf7!important;margin:8px 0 9px;line-height:1.08!important;font-weight:800!important;letter-spacing:-.046em!important}
+.ce-hero p{color:#d0e5df!important;font-style:normal!important;line-height:1.55;margin:0;max-width:65ch}
+.ce-meta{display:flex;flex-wrap:wrap;gap:7px 10px;color:#a8f2d8;font-weight:750;font-size:12px;letter-spacing:.04em}
+.ce-meta span+span::before{content:"·";margin-right:10px}
+.ce-reading{min-width:0;background:#fff;padding:clamp(13px,3.1vw,30px);border:1px solid var(--ce-line);border-radius:14px}
+.ce-reading p,.ce-reading ul,.ce-reading ol{line-height:1.68}
+.ce-reading>p,.ce-reading>ul,.ce-reading>ol{color:#263f3b!important;max-width:74ch}
+.ce-reading>h3{color:var(--ce-ink)!important}
+.ce-reading>h3>span:first-child{background:var(--ce-teal)!important}
+.ce-reading th{overflow-wrap:anywhere;white-space:normal;color:#005e50!important;background:#e9f4ee}
+.ce-reading .lesson-table-wrap{border:1px solid var(--ce-line);border-radius:8px;max-width:100%}
+.ce-visual{margin:16px 0 25px;background:#f1f8f4;border:1px solid #d0e5dc;border-radius:12px;padding:clamp(13px,2.2vw,21px);min-width:0}
+.ce-visual .ce-eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;color:#006653;text-transform:uppercase;margin:0 0 3px}
+.ce-visual h2{font-size:clamp(18px,2.45vw,24px);font-weight:780;letter-spacing:-.025em;margin:0 0 9px;line-height:1.25}
+.ce-steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0}
+.ce-steps li{background:#fff;border:1px solid var(--ce-line);border-radius:8px;padding:10px;color:var(--ce-muted);font-size:14px;line-height:1.45;position:relative;overflow-wrap:anywhere}
+.ce-steps li:not(:last-child)::after{content:"→";font-weight:800;color:#007260;position:absolute;left:calc(100% + 1px);top:40%}
+.ce-steps strong{color:var(--ce-ink);display:block;margin-bottom:3px}
+.ce-visual figcaption{border-left:3px solid var(--ce-teal);padding:5px 9px;margin-top:12px;color:#294541;font-size:14px;line-height:1.5}
+.ce-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:20px}
+.ce-footer button{font:700 14px/1.25 system-ui;min-height:44px;padding:10px 14px;border-radius:8px;border:1px solid #a8c7ba;background:#fff;color:#005b4d}
+.ce-footer button:last-child{background:#006653;color:white;border-color:#006653}
+.ce-start h1{color:var(--ce-ink)!important;font-weight:800!important;letter-spacing:-.04em!important}
+.ce-start h1 span{color:var(--ce-teal)!important}
+.ce-ramp{display:block;width:100%;max-width:470px;height:auto}
+.ce-chart-data summary{font-weight:700;color:#005b4d;cursor:pointer;padding:5px 0}
+.ce-chart-data table{width:100%;margin-top:6px;border-collapse:collapse;font-size:13px}
+.ce-chart-data th,.ce-chart-data td{padding:6px;border-bottom:1px solid var(--ce-line);text-align:left}
+.ce-main :focus-visible,.ce-course-nav :focus-visible{outline:3px solid #36aa91!important;outline-offset:3px}
+@media(max-width:700px){.ce-steps{grid-template-columns:1fr;gap:12px}.ce-steps li:not(:last-child)::after{content:"↓";top:100%;left:11px;line-height:12px}.ce-lesson.course-content{padding:13px 12px 70px!important}}
+.ce-main,.ce-course-nav,.ce-lesson{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important}
+.ce-nav-brand{display:flex;align-items:center;gap:9px;margin-top:14px;padding:9px 10px;border:1px solid #366259;border-radius:7px;color:#edf9f5;font-size:13px;font-weight:700}
+.ce-nav-brand .ce-mark{background:#9aefd2;width:24px}
+.ce-video{margin:16px 0 22px;border:1px solid var(--ce-line);border-radius:8px;padding:9px 12px;color:#17443c;background:#f7faf8}
+.ce-video summary{cursor:pointer;font-size:14px;font-weight:700}
+.ce-video[open] summary{margin-bottom:8px}
+.ce-course-nav div[style*="255, 255, 255, 0.22"],.ce-course-nav div[style*="255, 255, 255, 0.26"],.ce-course-nav div[style*="255, 255, 255, 0.32"]{color:#b8d5cc!important}
+.ce-options{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.ce-options li{padding:11px 10px;background:#fff;border:1px solid var(--ce-line);border-top:3px solid #2f8b77;border-radius:7px;color:var(--ce-muted);font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.ce-options strong{display:block;margin-bottom:4px;color:var(--ce-ink)}
+@media(max-width:700px){.ce-options{grid-template-columns:1fr}.ce-options li{border-top-width:1px;border-left:3px solid #2f8b77}}
+
+:root{--ce-brand-mark:url("data:image/png;base64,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")}
+</style>
+
+<style id="cortex-learning-media-css">
+.cemedia{background:#f4faf7;border:1px solid #c9e0d6;border-radius:12px;margin:18px 0;padding:15px;min-width:0;color:#143e35}.cemedia h2{margin:0 0 6px;font-size:18px;color:#143e35}.cemedia p{margin:6px 0;line-height:1.5}.cemedia a{color:#005e4e;overflow-wrap:anywhere;font-weight:700;text-decoration:underline}.cemedia small{display:block;color:#405d56;line-height:1.45}.cemedia details{margin-top:9px}.cemedia summary{cursor:pointer;font-weight:700}.cemedia summary:focus-visible,.cemedia a:focus-visible{outline:2px solid #007260;outline-offset:3px}
+</style>
 </head>
 <body>
   <div id="root">
@@ -982,6 +1042,22 @@ function ConceptGrid({ items, isComfortable }) {
   );
 }
 
+const COURSE_MEDIA_REVIEW = [{"focus": "As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.", "primary": "", "label": "Topic reference", "watch": "https://www.youtube.com/watch?v=pRC1nt4OrTA", "title": "PLC vs Microcontroller - Difference between PLC and Microcontroller", "channel": "Learning Engineering", "date": "2019-11-07", "id": "pRC1nt4OrTA"}, {"focus": "As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.", "primary": "https://docs.arduino.cc/learn/starting-guide/getting-started-arduino/", "label": "Topic reference", "watch": "https://www.youtube.com/watch?v=zJ-LqeX_fLU", "title": "Arduino Course for Beginners - Open-Source Electronics Platform", "channel": "freeCodeCamp.org", "date": "2021-06-08", "id": "zJ-LqeX_fLU"}, {"focus": "As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.", "primary": "", "label": "Topic reference", "watch": "https://www.youtube.com/watch?v=3zEzh5-f4KA", "title": "How to Get Started with Raspberry Pi (Complete Beginner's Guide)", "channel": "Learn Linux TV", "date": "2026-04-07", "id": "3zEzh5-f4KA"}, {"focus": "The video introduces the development board. For a product headed to market, use the official references to check the finished device’s regulatory scope and dates.", "primary": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02022R0030-20231027", "label": "EU RED cybersecurity: applicability by equipment category", "watch": "https://www.youtube.com/watch?v=xPlN_Tk3VLQ", "title": "Introduction to ESP32 - Getting Started", "channel": "DroneBot Workshop", "date": "2020-04-02", "id": "xPlN_Tk3VLQ", "secondary": "https://eur-lex.europa.eu/eli/reg_del/2026/339/oj/eng", "secondaryLabel": "EU 2026/339: 2027 transition from the RED delegated regulation"}, {"focus": "Use the clip as a supplement to the written lesson and its checks.", "primary": "", "label": "Topic reference", "watch": "https://www.youtube.com/watch?v=uOtdWHMKhnw", "title": "Programable Logic Controller Basics Explained - automation engineering", "channel": "The Engineering Mindset", "date": "2020-12-14", "id": "uOtdWHMKhnw"}, {"focus": "As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.", "primary": "https://docs.arduino.cc/software/plc-ide", "label": "Topic reference", "watch": "https://www.youtube.com/watch?v=hJhScS3d6t8", "title": "Quick Tutorial of the Five IEC-61131 Programming Languages", "channel": "Energy and Transportation Solutions", "date": "2021-05-27", "id": "hJhScS3d6t8"}, {"focus": "As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.", "primary": "https://docs.arduino.cc/software/plc-ide/tutorials/opta-analog-expansion-plc-ide/", "label": "Topic reference", "watch": "https://www.youtube.com/watch?v=txi2p5_OjKU", "title": "What is Modbus and How does it Work?", "channel": "RealPars", "date": "2018-12-03", "id": "txi2p5_OjKU"}, {"focus": "As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.", "primary": "", "label": "Topic reference", "watch": "https://www.youtube.com/watch?v=KOjPn9LVcjI", "title": "PLC vs Industrial Open-Source Controller (Arduino-Compatible) from AutomationDirect", "channel": "AutomationDirect.com", "date": "2020-02-04", "id": "KOjPn9LVcjI"}, {"focus": "As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.", "primary": "https://www.ti.com/tool/TIDA-00204", "label": "Topic reference", "watch": "https://www.youtube.com/watch?v=F7U0Ps0CowQ", "title": "EMC #38. Ground Loops: What They Are, How They Cause NOISE Unintentionally & How to FIX it For Good.", "channel": "Technologies Discussion", "date": "2023-05-03", "id": "F7U0Ps0CowQ"}, {"focus": "As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.", "primary": "https://onlinedocs.microchip.com/oxy/GUID-80B1922D-872B-40C8-A8A5-0CBE009FD908-en-US-3/GUID-17F72B89-1788-4CD2-A3D9-58F764201C3F.html", "label": "Topic reference", "watch": "https://www.youtube.com/watch?v=jeWLei8C0S0", "title": "Using The Watchdog Timer To Find Bugs? Embedded System Explained", "channel": "TheFabytm", "date": "2020-10-22", "id": "jeWLei8C0S0"}, {"focus": "As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.", "primary": "", "label": "Topic reference", "watch": "https://www.youtube.com/watch?v=F321087yYy4", "title": "Introduction to RTOS Part 1 - What is a Real-Time Operating System (RTOS)? | Digi-Key Electronics", "channel": "DigiKey", "date": "2021-01-04", "id": "F321087yYy4"}, {"focus": "As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.", "primary": "https://docs.arduino.cc/hardware/opta", "label": "Topic reference", "watch": "https://www.youtube.com/watch?v=79p3BSqhA8I", "title": "Arduino Opta: The Micro PLC for Industrial Automation", "channel": "ipXchange", "date": "2025-01-07", "id": "79p3BSqhA8I"}, {"focus": "Use this focused source alongside the lesson rather than relying on the previous video.", "primary": "https://docs.fcc.gov/public/attachments/DA-24-415A1.pdf#page=3", "label": "FCC overview of equipment-authorization pathways (US)", "watch": "", "title": "", "channel": "", "date": "", "id": ""}, {"focus": "As you watch, compare the example with the written lesson. Follow the linked reference where version, requirements, or setup differ.", "primary": "", "label": "Topic reference", "watch": "https://www.youtube.com/watch?v=Tk8EVzCOj2U", "title": "AWS Industrial IoT Architecture & Tutorial | IIoT Case Study | Smart Factory Project", "channel": "Architecture Bytes - AI", "date": "2023-08-29", "id": "Tk8EVzCOj2U"}];
+
+function CourseMediaReview({index}) {
+ const media = COURSE_MEDIA_REVIEW[index];
+ const [loadPlayer,setLoadPlayer] = React.useState(false);
+ if (!media) return null;
+ return <section className="cemedia" data-media-lesson={index+1} aria-label="Lesson media and references">
+   <h2>Lesson media and references</h2>
+   <p>{media.focus}</p>
+   {media.primary && <p><a href={media.primary} target="_blank" rel="noopener noreferrer">{media.label}</a></p>}
+   {media.secondary && <p><a href={media.secondary} target="_blank" rel="noopener noreferrer">{media.secondaryLabel}</a></p>}
+   {media.watch && <p><a href={media.watch} target="_blank" rel="noopener noreferrer">Optional: {media.title || "Watch on YouTube"}</a>
+      <small>{[media.channel,media.date].filter(Boolean).join(" · ")}</small></p>}
+   {media.id && <details onToggle={e=>setLoadPlayer(e.currentTarget.open)}><summary>Show video player</summary>{loadPlayer && <VideoEmbed video={{id:media.id,title:media.title}} />}</details>}
+ </section>;
+}
 function VideoEmbed({ video }) {
   const [expanded, setExpanded] = useState(false);
   const [useEmbed, setUseEmbed]  = useState(false);
@@ -1190,10 +1266,10 @@ function QuizSet({ quizzes }) {
 
   return (
     <div style={{ margin: "32px 0" }}>
-      <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "#c84b11", marginBottom: 16, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+      <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: "#006653", marginBottom: 16, display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
         <span>Knowledge Check</span>
-        <span style={{ color: "#c8bfaa" }}>—</span>
-        <span style={{ color: "#716556" }}>{shuffled.length} questions</span>
+        <span style={{ color: "#b7d2c6" }}>—</span>
+        <span style={{ color: "#465e59" }}>{shuffled.length} questions</span>
         {allAnswered && (
           <span style={{ marginLeft: "auto", fontWeight: 700, color: score === shuffled.length ? "#1a6b3c" : score >= Math.ceil(shuffled.length * 0.7) ? "#7a6000" : "#8b2020" }}>
             Score: {score}/{shuffled.length}
@@ -1205,14 +1281,14 @@ function QuizSet({ quizzes }) {
         const chosen = answers[qi];
         const isAnswered = answered(qi);
         return (
-          <div key={qi} style={{ background: "#ede7d6", border: "1px solid #c8bfaa", borderRadius: 12, padding: 20, marginBottom: 16 }}>
-            <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 14, lineHeight: 1.5, color: "#1a1208" }}>
-              <span style={{ fontFamily: "monospace", fontSize: 11, color: "#716556", marginRight: 8 }}>Q{qi + 1}.</span>
+          <div key={qi} style={{ background: "#edf6f1", border: "1px solid #b7d2c6", borderRadius: 12, padding: 20, marginBottom: 16 }}>
+            <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 14, lineHeight: 1.5, color: "#102b2c" }}>
+              <span style={{ fontFamily: "monospace", fontSize: 11, color: "#465e59", marginRight: 8 }}>Q{qi + 1}.</span>
               {renderInline(quiz.question)}
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {quiz.options.map((opt, oi) => {
-                let bg = "#f5f0e8", border = "#c8bfaa", color = "#1a1208";
+                let bg = "#fbfdfc", border = "#b7d2c6", color = "#102b2c";
                 if (isAnswered) {
                   if (oi === quiz.correct) { bg = "rgba(26,107,60,0.1)"; border = "#1a6b3c"; color = "#14522e"; }
                   else if (oi === chosen) { bg = "rgba(192,57,43,0.08)"; border = "#c0392b"; color = "#7a1f10"; }
@@ -3791,6 +3867,33 @@ function escapeXml(s) {
     .replace(/'/g, "&apos;");
 }
 
+const CORTEX_VISUALS = [{"title": "Pick by job, not board", "steps": [{"label": "Microcontroller", "text": "Use for direct tasks with tight timing and a small software footprint."}, {"label": "SBC", "text": "Use when an operating system and richer software are useful."}, {"label": "PLC", "text": "Consider when industrial I/O, maintainability and plant integration are central."}], "takeaway": "Define each control and data requirement before comparing hardware.", "compare": true}, {"title": "Turn a sketch into a test", "steps": [{"label": "Inputs", "text": "Assign what to read and document safe signal ranges."}, {"label": "Board", "text": "Identify the exact Arduino board; capabilities vary across the ecosystem."}, {"label": "Check", "text": "Test inputs and outputs independently before combining the behavior."}], "takeaway": "An Arduino library example proves a concept, not final operating reliability.", "compare": false}, {"title": "Give the operating system the right job", "steps": [{"label": "Compute", "text": "Place user interfaces, files and network data on the SBC."}, {"label": "Time-sensitive work", "text": "Keep hard deadlines on a suitable controller if the SBC cannot guarantee them."}, {"label": "Recovery", "text": "Plan for startup, storage faults and unexpected loss of power."}], "takeaway": "An SBC can coordinate a process without owning its tightest timing loop.", "compare": true}, {"title": "Select an ESP32 variant by its constraints", "steps": [{"label": "Peripherals", "text": "List the required pins, interfaces and sampling needs."}, {"label": "Connectivity", "text": "Check the actual chip and module for supported radios and features."}, {"label": "Power", "text": "Size around the complete duty cycle, including active radio bursts."}], "takeaway": "An ESP32 family name is not a complete hardware specification.", "compare": true}, {"title": "See a PLC scan as a sequence", "steps": [{"label": "Read", "text": "Capture input state for the logic to use."}, {"label": "Decide", "text": "Evaluate logic against the current inputs and internal state."}, {"label": "Write", "text": "Update outputs according to the controller’s execution model."}], "takeaway": "Program decisions can lag a physical signal; verify timing on the target controller.", "compare": false}, {"title": "Read ladder logic as conditions", "steps": [{"label": "Contacts", "text": "Identify which states must be true for the rung to evaluate."}, {"label": "Functions", "text": "Track timers, counters or stored state separately from physical inputs."}, {"label": "Coils", "text": "Identify which state or output the rung changes."}], "takeaway": "Trace one normal case and one fault case before interpreting a rung as correct.", "compare": false}, {"title": "Separate field data and operator intent", "steps": [{"label": "I/O", "text": "Identify each physical signal and how it is represented."}, {"label": "Network", "text": "Define what data crosses the link and how stale values are recognized."}, {"label": "HMI", "text": "Show the operator actual state, commands and faults distinctly."}], "takeaway": "An HMI indication is not a substitute for checking the controller’s actual state.", "compare": true}, {"title": "Choose the maintenance model", "steps": [{"label": "PLC case", "text": "Favor the existing industrial tool chain when serviceability and spare support dominate."}, {"label": "Microcontroller case", "text": "Consider a custom board when the device needs specialized integration or repeatable volume."}, {"label": "Compare", "text": "Include commissioning, validation, staff training and lifecycle support."}], "takeaway": "The cheapest board can create the most expensive product to maintain.", "compare": true}, {"title": "Design for the real environment", "steps": [{"label": "Power", "text": "List supply interruptions, variation and credible transients."}, {"label": "EMC", "text": "Identify noisy sources and sensitive circuits before laying out interfaces."}, {"label": "Environment", "text": "Check temperature, vibration and enclosure requirements against operating evidence."}], "takeaway": "Evaluate the assembled product in its installation, not just a board on the bench.", "compare": false}, {"title": "Design the recoverable system", "steps": [{"label": "Detect", "text": "Decide what evidence means a sensor, process or connection has failed."}, {"label": "Respond", "text": "Define a safe behavior and the conditions for recovery."}, {"label": "Verify", "text": "Test expected faults deliberately using a safe representative setup."}], "takeaway": "A watchdog can detect some failures, but it cannot choose the correct system response.", "compare": false}, {"title": "Budget time across the path", "steps": [{"label": "Sample", "text": "Record when the source produces and timestamps the data."}, {"label": "Transport", "text": "Account for waiting, transmission and the possibility of a late or missing message."}, {"label": "Act", "text": "Measure worst observed end-to-end latency against the deadline."}], "takeaway": "An acceptable average does not show that the deadline is reliably met.", "compare": false}, {"title": "Give each device a clear boundary", "steps": [{"label": "Local control", "text": "Keep immediate control decisions with the appropriate controller."}, {"label": "Supervision", "text": "Use the computer for dashboards, records or higher-level coordination."}, {"label": "Contract", "text": "Specify what happens to commands, timestamps and defaults when a link is lost."}], "takeaway": "A hybrid architecture works when lost communication has an explicit outcome.", "compare": false}, {"title": "Turn a demo into a product plan", "steps": [{"label": "Freeze requirements", "text": "Record the operating environment, interfaces and service expectations."}, {"label": "Harden the design", "text": "Replace temporary assumptions with tested protections and recovery behavior."}, {"label": "Prove repeatability", "text": "Plan production checks, configuration control and field support."}], "takeaway": "A successful demo is evidence of feasibility, not production readiness.", "compare": false}, {"title": "Compare two designs against one job", "steps": [{"label": "Common brief", "text": "Keep inputs, outputs and success criteria consistent across both designs."}, {"label": "Bench version", "text": "Identify what the prototype proves and which risks it deliberately leaves open."}, {"label": "Production version", "text": "Show what closes those risks: serviceability, environment tests and documented fault behavior."}], "takeaway": "A useful comparison explains why the two designs differ, not which board is universally better.", "compare": true}];
+
+function CortexLessonMap({index}) {
+  const item = CORTEX_VISUALS[index];
+  if (!item) return null;
+  const Items = item.compare ? "ul" : "ol";
+  return <figure className="ce-visual" data-lesson-map={index + 1}>
+    <p className="ce-eyebrow">{item.compare ? "Compare the factors" : "Lesson at a glance"}</p><h2>{item.title}</h2>
+    <Items className={item.compare ? "ce-options" : "ce-steps"}>{item.steps.map((step,i) => <li key={i}><strong>{step.label}</strong>{step.text}</li>)}</Items>
+    <figcaption><strong>Decision:</strong> {item.takeaway}</figcaption>
+  </figure>;
+}
+function CortexMotorChart() {
+ return <figure className="ce-visual" data-motors-chart>
+ <p className="ce-eyebrow">Illustrative sizing example</p><h2>Two ramps to the same speed</h2>
+ <svg className="ce-ramp" viewBox="0 0 320 168" role="img" aria-labelledby="ce-ramp-title ce-ramp-desc">
+ <title id="ce-ramp-title">Motor speed versus time</title><desc id="ce-ramp-desc">The solid line ramps from zero to 120 rpm in half a second and holds. The dashed line reaches 120 rpm after one second.</desc>
+ <rect x="47" y="29" width="251" height="93" rx="3" fill="#ebf3ef"/>
+ <path d="M47 29H298 M47 75.5H298 M172.5 29V122 M298 29V122" stroke="#adc1b7" fill="none"/>
+ <path d="M47 29V122H298" stroke="#33534d" fill="none"/>
+ <path d="M47 122L172.5 29H298" stroke="#007260" strokeWidth="3" fill="none"/><path d="M47 122L298 29" stroke="#996126" strokeWidth="3" strokeDasharray="6 5" fill="none"/>
+ <g fill="#2b4440" fontSize="12"><text x="47" y="15">Speed (rpm)</text><text x="39" y="33" textAnchor="end">120</text><text x="39" y="80" textAnchor="end">60</text><text x="39" y="126" textAnchor="end">0</text><text x="47" y="140" textAnchor="middle">0</text><text x="172.5" y="140" textAnchor="middle">0.50</text><text x="298" y="140" textAnchor="middle">1.00</text><text x="172.5" y="160" textAnchor="middle">Time (s)</text></g></svg>
+ <p><strong>Solid:</strong> 0.50 s ramp. <strong>Dashed:</strong> 1.00 s ramp.</p>
+ <details className="ce-chart-data"><summary>Show chart data</summary><table><thead><tr><th scope="col">Time (s)</th><th scope="col">Fast (rpm)</th><th scope="col">Slow (rpm)</th></tr></thead><tbody>{[[0,0,0],[.25,60,30],[.5,120,60],[.75,120,90],[1,120,120]].map(r=><tr key={r[0]}><th scope="row">{r[0].toFixed(2)}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table></details>
+ <figcaption><strong>Decision:</strong> A longer ramp reduces acceleration torque for the same inertia, but must still fit the machine's cycle time.</figcaption>
+ </figure>;
+}
 function LessonView({ lesson, lessonIdx, totalLessons, onPrev, onNext, isCompleted, isComfortable }) {
   // Scale typography and spacing based on display mode
   const pFont     = isComfortable ? 17 : 15;
@@ -3850,38 +3953,25 @@ function LessonView({ lesson, lessonIdx, totalLessons, onPrev, onNext, isComplet
   };
 
   return (
-    <div className="course-content" style={{ maxWidth: maxW, margin: "0 auto", padding: pad, width: "100%", boxSizing: "border-box", overflowWrap: "anywhere" }}>
-      <div style={{ fontFamily: "monospace", fontSize: 10, letterSpacing: "0.18em", color: "#716556", textTransform: "uppercase", marginBottom: 10, display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-        <span style={{ background: lesson.phaseColor, color: "#fff", padding: "2px 8px", borderRadius: 3, fontSize: 9 }}>{lesson.phase}</span>
-        <span>Lesson {lessonIdx + 1} of {totalLessons}</span>
-        <span style={{ color: "#c8bfaa" }}>·</span>
-        <span>{lesson.type}</span>
-        {isCompleted && <span style={{ color: "#1a6b3c", marginLeft: "auto" }}>✓ Completed</span>}
+    <article className="course-content ce-lesson" style={{maxWidth:maxW}}>
+      <header className="ce-hero">
+        <div className="ce-meta"><span>{lesson.phase}</span><span>Lesson {lessonIdx + 1} of {totalLessons}</span><span>{lesson.type}</span><span>{lesson.time}</span>{isCompleted && <span>✓ Completed</span>}</div>
+        <h1>{lesson.title}</h1>
+        <p>{lesson.subtitle}</p>
+      </header>
+      <div className="ce-reading">
+        {(lesson.content || []).slice(0, 1).map((block, i) => renderBlock(block, i))}
+        <CortexLessonMap index={lessonIdx} />
+        {(lesson.content || []).slice(1).map((block, i) => renderBlock(block, i + 1))}
+
+        <CourseMediaReview key={"media-" + lessonIdx} index={lessonIdx} />
+        <QuizSet key={lessonIdx} quizzes={lesson.quizzes} />
       </div>
-
-      <h1 style={{ fontSize: isComfortable ? "clamp(32px,3.5vw,48px)" : "clamp(26px,3.5vw,40px)", fontWeight: 700, lineHeight: 1.1, letterSpacing: "-0.02em", marginBottom: 8, color: "#1a1208" }}>{lesson.title}</h1>
-      <p style={{ fontSize: subFont, fontWeight: 300, fontStyle: "italic", color: "#716556", marginBottom: 20, lineHeight: 1.55 }}>{lesson.subtitle}</p>
-
-      <div style={{ display: "flex", gap: 16, marginBottom: 20, paddingBottom: 20, borderBottom: "1px solid #c8bfaa" }}>
-        <span style={{ fontFamily: "monospace", fontSize: 11, color: "#716556" }}>⏱ {lesson.time}</span>
+      <div className="ce-footer">
+        <button onClick={onPrev}>{lessonIdx > 0 ? "← Prev Lesson" : "← Home"}</button>
+        <button onClick={onNext}>{lessonIdx < totalLessons - 1 ? "Mark Complete & Continue →" : "Complete & Take Final Exam →"}</button>
       </div>
-
-      <VideoEmbed video={lesson.video} />
-
-      {(lesson.content || []).map((block, i) => renderBlock(block, i))}
-
-      <QuizSet key={lessonIdx} quizzes={lesson.quizzes} />
-
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 32, paddingTop: 24, borderTop: "1px solid #c8bfaa" }}>
-        <button onClick={onPrev} style={{ fontFamily: "monospace", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", padding: "11px 22px", borderRadius: 6, border: "1px solid #c8bfaa", background: "transparent", cursor: "pointer", color: "#716556" }}>
-          {lessonIdx > 0 ? "← Prev Lesson" : "← Home"}
-        </button>
-        {isCompleted && <span style={{ fontFamily: "monospace", fontSize: 10, color: "#1a6b3c" }}>✓ Completed</span>}
-        <button onClick={onNext} style={{ fontFamily: "monospace", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", padding: "11px 22px", borderRadius: 6, border: "none", background: "#1a1208", color: "#f5f0e8", cursor: "pointer" }}>
-          {lessonIdx < totalLessons - 1 ? "Mark Complete & Continue →" : "Complete & Take Final Exam →"}
-        </button>
-      </div>
-    </div>
+    </article>
   );
 }
 
@@ -7693,7 +7783,8 @@ const EMBED_LESSONS = [
       "**Heavy compute or vision** — ESP32-S3 has some AI acceleration, but a Pi or Jetson is far more capable for serious image processing or ML.",
       "**Long-term industrial lifecycle** — Espressif publishes chip longevity commitments (at least 15 years from 2016 for the original ESP32; at least 12 years from 2021 for the S3 and C3), but dev-board makers don't, and industrial platforms such as Programmable Logic Controllers (PLCs) are chosen for long support and migration windows — check the specific chip, module, and board commitments before designing in."
     ]},
-    {type: "callout", variant: "info", text: "Suppose your team is scoping a connected facility sensor. Picking a pre-certified ESP32-C3 or S3 module avoids months of RF layout and most intentional-radiator FCC/CE lab testing compared to a discrete MCU + radio (the finished product still needs its own emissions/EMC testing). But prototyping in Arduino-on-ESP32 on a $5 dev board hides two schedule risks: (1) migrating to ESP-IDF for production OTA, security, and power tuning requires non-trivial firmware rework, and (2) dev-board sleep current will not reflect bare-module battery life.", label: "Manager Framing: The Prototype-to-Production Trap"},
+    {type: "callout", variant: "info", text: "Suppose your team is scoping a connected facility sensor. Using a radio module can reduce RF design and some test work, but its approvals or evidence do not establish compliance for the finished sensor. Confirm the end product’s requirements for each intended market. But prototyping in Arduino-on-ESP32 on a $5 dev board hides two schedule risks: (1) migrating to ESP-IDF for production OTA, security, and power tuning requires non-trivial firmware rework, and (2) dev-board sleep current will not reflect bare-module battery life.", label: "Manager Framing: The Prototype-to-Production Trap"},
+    { type: "p", text: "**EU product planning:** RED cybersecurity requirements began applying on 1 August 2025 to specified categories of radio equipment. For an internet-connected sensor, assess applicability at the finished-product level; a Wi-Fi module alone does not determine scope. The Cyber Resilience Act transition takes effect on 11 December 2027: check the intended EU market-placement date and confirm applicable requirements with the compliance lead." },
 
     { type: "callout", style: "key",
       text: "**Default for connected anything.** Whenever you need WiFi (or BLE without a coin-cell power budget) on an embedded device — for hobby, prototype, or non-critical product — ESP32 is the default starting point. Reach for ESP-IDF when you outgrow the Arduino layer; reach for industrial variants when you outgrow consumer hardware." },
@@ -7707,7 +7798,7 @@ const EMBED_LESSONS = [
         "Required for IoT applications by industry standards — ESP32 is the mandated platform for connected embedded design"
       ],
       correct: 2,
-      explanation: "ESP32's wireless integration is the headline feature. Adding WiFi or Bluetooth to an MCU design typically requires careful RF design, radio approval (for example FCC certification in the U.S. or CE marking under the EU Radio Equipment Directive), and additional silicon. Pre-certified ESP32 modules handle most of that, dramatically lowering the barrier to connected products, though the finished product still needs its own emissions/EMC testing. Performance is good but not exceptional; certification varies by module." },
+      explanation: "ESP32's wireless integration is the headline feature. Adding WiFi or Bluetooth to an MCU design typically requires careful RF design, radio approval (for example FCC certification in the U.S. or CE marking under the EU Radio Equipment Directive), and additional silicon. A module can reduce RF design and testing work, but approvals vary by module and market. The finished product still needs its own compliance assessment." },
     {
       question: "When is ESP32 the right MCU choice?",
       options: [
@@ -13228,6 +13319,10 @@ function CourseApp() {
   // Active track: "ai" (AI for Engineering Certificate) or "mba" (MBA Professional Certificate)
   const [currentTrack, setCurrentTrack] = useLockedTrack();
   const [currentLesson, setCurrentLesson] = useState(-1);
+  React.useLayoutEffect(() => {
+    const reader = document.querySelector('.ce-main');
+    if (reader) reader.scrollTop = 0;
+  }, [currentLesson]);
   const [completed, setCompleted] = useState(new Set());
   const [storageReady, setStorageReady] = useState(false);
   const [storageError, setStorageError] = useState(false);
@@ -13534,7 +13629,7 @@ function CourseApp() {
     <div style={{ display: "flex", fontFamily: "Georgia, serif", background: "#f5f0e8", color: "#1a1208", height: "100dvh", overflow: "hidden" }}>
 
       {/* SIDEBAR */}
-      <nav aria-label="Course navigation"
+      <nav className="ce-course-nav" aria-label="Course navigation"
         style={{
           width: sidebarCollapsed ? 44 : 260,
           minWidth: sidebarCollapsed ? 44 : 260,
@@ -13715,22 +13810,7 @@ function CourseApp() {
                 })}
               </div></>)}
 
-              {/* Cortex Edge Learning brand emblem — mirrors the right emblem on the certificate */}
-              <div aria-label="Issued by Cortex Edge Learning" title="Issued by Cortex Edge Learning" style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 14, padding: "10px 12px", background: "#1c4a7a", border: "1px solid #13324f", borderRadius: 6 }}>
-                <svg viewBox="0 0 60 60" width="32" height="32" aria-hidden="true" style={{ flexShrink: 0 }}>
-                  <circle cx="30" cy="30" r="28" fill="#1c4a7a" stroke="#13324f" strokeWidth="1.2"/>
-                  <circle cx="30" cy="30" r="22" fill="#153c64" stroke="#7aa8d4" strokeOpacity="0.5" strokeWidth="0.8"/>
-                  {/* Chevron edge mark */}
-                  <path d="M 22 26 L 30 19 L 38 26" fill="none" stroke="#e8d8b8" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"/>
-                  <path d="M 25 30 L 30 25.5 L 35 30" fill="none" stroke="#e8d8b8" strokeWidth="1.3" strokeLinejoin="round" strokeLinecap="round" opacity="0.55"/>
-                  {/* Mini "CE" wordmark */}
-                  <text x="30" y="40" fontFamily="Georgia, serif" fontSize="9" fontWeight="bold" fill="#f5f0e8" textAnchor="middle" letterSpacing="1.5">CE</text>
-                </svg>
-                <div style={{ minWidth: 0, lineHeight: 1.15 }}>
-                  <div style={{ fontFamily: "Georgia, serif", fontSize: 13, fontWeight: 700, color: "#f5f0e8", letterSpacing: "0.02em" }}>CortexEdge</div>
-                  <div style={{ fontFamily: "Georgia, serif", fontSize: 10, fontStyle: "italic", color: "#b5ccdf" }}>learning</div>
-                </div>
-              </div>
+              <div className="ce-nav-brand"><span className="ce-mark" aria-hidden="true" />CortexEdge Learning</div>
               {/* Back to courses — exits the track PWA to the landing page */}
               <a
                 href="../"
@@ -13953,9 +14033,10 @@ function CourseApp() {
       </nav>
 
       {/* MAIN */}
-      <main aria-label="Lesson content" style={{ flex: 1, minWidth: 0, overflowY: "auto", height: "100dvh", paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)", paddingRight: "env(safe-area-inset-right, 0px)", boxSizing: "border-box" }}>
+      <main className="ce-main" aria-label="Lesson content" style={{ flex: 1, minWidth: 0, overflowY: "auto", height: "100dvh", paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)", paddingRight: "env(safe-area-inset-right, 0px)", boxSizing: "border-box" }}>
+        <div className="ce-top"><span className="ce-mark" aria-hidden="true" />CortexELearn</div>
         {currentLesson === -1 && (
-          <div style={{ maxWidth: isComfortable ? 820 : 620, margin: "0 auto", padding: isComfortable ? "80px 40px" : "60px 32px", textAlign: "center" }}>
+          <div className="ce-start" style={{ maxWidth: isComfortable ? 820 : 620, margin: "0 auto", padding: isComfortable ? "80px 40px" : "60px 32px", textAlign: "center" }}>
             <div style={{ fontSize: 58, marginBottom: 18 }}>{currentTrack === "mba" ? "📈" : currentTrack === "am" ? "🛠️" : currentTrack === "motor" ? "⚙️" : currentTrack === "embed" ? "🔌" : currentTrack === "agentic" ? "⚡" : currentTrack === "copilot" ? "🤖" : "✈️"}</div>
             <h1 style={{ fontSize: "clamp(28px,5vw,44px)", fontWeight: 700, letterSpacing: "-0.03em", marginBottom: 10 }}>
               Welcome to Your{" "}

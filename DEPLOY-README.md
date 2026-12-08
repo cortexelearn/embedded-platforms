@@ -4,7 +4,7 @@ Deploy to: https://cortexelearn.github.io/embedded-platforms/  (repo name: embed
 
 This version adds an "All Courses" back link in the sidebar (href="../") so the
 PWA can return to the landing page — fixes the standalone dead-end.
-Includes the exam phase-normalization fix. Cache: cortexedge-embedded-platforms-v3.
+Includes the exam phase-normalization fix. Cache: cortexedge-embedded-platforms-v14.
 
 ## Deploy / redeploy
 1. Repo named exactly: embedded-platforms
